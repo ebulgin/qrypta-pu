@@ -1,0 +1,25 @@
+[package]
+name = "qrypta-native-test"
+version = "1.0.0"
+edition = "2021"
+description = "Test nativo ML-DSA-44 FIPS 204 — sin SP1, valida la criptografia real"
+
+[[bin]]
+name = "gen-proof-input"
+path = "src/gen_proof_input.rs"
+
+[dependencies]
+# ML-DSA-44 (FIPS 204) - version auditada
+libcrux-ml-dsa = "0.0.8"
+
+# Hash
+tiny-keccak = { version = "2", features = ["keccak"] }
+
+# Util
+hex         = "0.4"
+serde       = { version = "1", features = ["derive"] }
+serde_json  = "1"
+rand        = "0.8"
+
+[dev-dependencies]
+rand = "0.8"

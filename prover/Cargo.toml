@@ -1,0 +1,51 @@
+[package]
+name = "qrypta-prover"
+version = "1.0.0"
+edition = "2021"
+description = "Qrypta v1 — SP1 HTTP prover para ML-DSA-44 (FIPS 204)"
+
+# SP1 v5.x requiere C++20 para compilar poseidon2_wide.hpp
+# MSVC default es C++17 — forzar C++20 via build script env
+[env]
+CXXFLAGS = "/std:c++20"
+
+
+[[bin]]
+name = "qrypta-prover"
+path = "src/main.rs"
+
+[lib]
+name = "qrypta_prover"
+path = "src/lib.rs"
+
+[dependencies]
+# SP1 SDK v5 — produce y verifica proofs con ELF riscv32im
+# (cargo prove build default en Linux genera riscv32im a partir de v6)
+sp1-sdk = "5.0"
+
+# HTTP API
+axum            = { version = "0.7", features = ["tokio"] }
+tokio           = { version = "1",   features = ["full"] }
+tower-http      = { version = "0.5", features = ["cors"] }
+serde           = { version = "1",   features = ["derive"] }
+serde_json      = "1"
+tracing         = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# ML-DSA-44 en el HOST para generar keypair/firma en tests
+# (dentro del zkVM se usa el mismo crate pero en target no_std)
+libcrux-ml-dsa = "0.0.8"
+
+# Utilidades
+hex     = "0.4"
+anyhow  = "1"
+
+[dev-dependencies]
+# Para el test E2E
+rand     = "0.8"
+tiny-keccak = { version = "2", features = ["keccak"] }
+tokio    = { version = "1", features = ["full", "test-util"] }
+
+[profile.release]
+opt-level = 3
+

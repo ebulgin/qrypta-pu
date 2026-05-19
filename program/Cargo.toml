@@ -1,0 +1,23 @@
+[package]
+name = "qrypta-program"
+version = "0.1.0"
+edition = "2021"
+description = "Qrypta SP1 program — verifies ML-DSA-44 signature inside zkVM"
+
+[[bin]]
+name = "qrypta-program"
+path = "src/main.rs"
+
+[dependencies]
+# SP1 zkVM runtime — Succinct Labs (RISC-V target)
+sp1-zkvm = "5.0"
+
+# ML-DSA-44 (FIPS 204) — v0.0.3 tenia bug critico en libcrux-intrinsics
+# Actualizar a >=0.0.8 que tiene el fix verificado
+libcrux-ml-dsa = { version = "0.0.8", default-features = false }
+
+# Serialization for SP1 stdin/commit
+serde = { version = "1", default-features = false, features = ["alloc", "derive"] }
+
+[profile.release]
+opt-level = 3

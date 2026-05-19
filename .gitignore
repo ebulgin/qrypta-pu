@@ -1,0 +1,33 @@
+# Qrypta PQC Gateway
+
+# Dependencias compiladas y target de zkVM
+target/
+program/elf/
+*.elf
+
+# Node.js
+node_modules/
+artifacts/
+cache/
+typechain-types/
+
+# Secretos — NUNCA commitear
+.env
+.env.*
+deploy-info.json
+groth16_proof.json
+**/wallet*.json
+
+# Scripts de deploy con PK (limpios pero por precaucion)
+scripts/watch-and-deploy.mjs
+
+# Hardhat
+cache/
+artifacts/
+
+# Rust
+**/*.rs.bk
+Cargo.lock
+
+# Logs
+*.log

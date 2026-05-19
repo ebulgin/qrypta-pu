@@ -1,0 +1,10 @@
+# .cargo/config.toml — Configuración de build para Qrypta v1
+# SP1 v5.x necesita C++20 (poseidon2_wide.hpp usa designated initializers)
+# MSVC en Windows usa /std:c++17 por defecto — forzamos /std:c++20
+
+[env]
+CXXFLAGS = "/std:c++20"
+
+[build]
+# Paralelismo máximo
+jobs = 4

@@ -1,0 +1,11 @@
+{
+  "network": "bsc",
+  "chainId": "56",
+  "address": "0x_YOUR_CONTRACT_ADDRESS",
+  "txHash": "0x_YOUR_DEPLOY_TX_HASH",
+  "sp1Verifier": "0x940467b232cAD6A44FF36F2FBBe98CBd6509EFf2",
+  "qryptaVKey": "0x_YOUR_VKEY_FROM_CARGO_PROVE_BUILD",
+  "owner": "0x_YOUR_DEPLOYER_ADDRESS",
+  "deployedAt": "2026-01-01T00:00:00.000Z",
+  "bscscan": "https://bscscan.com/address/0x_YOUR_CONTRACT_ADDRESS"
+}
